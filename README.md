@@ -36,11 +36,13 @@ A DC sweep is applied to the output voltage source `V2` (connected to `M2` drain
 
 ### Schematic
 
-[images/schematic.png]
+<img width="921" height="378" alt="schematic" src="https://github.com/user-attachments/assets/a043e09b-2ce5-4064-ac30-2fff9b9f13e5" />
+
 
 ## Simulation Results & Observations
 
-[images/dc_sweep_id_m2.png]
+<img width="1912" height="416" alt="dc_sweep_id_m2" src="https://github.com/user-attachments/assets/6bf03203-ec9b-4230-ba29-b7e8830e38f0" />
+
 
 * **Triode Region (`0 V` to `~0.41 V`):** `Id(M2)` rises steeply with `V2` until `Vds2` exceeds $V_{DSAT} \approx 0.41\text{ V}$, matching the theoretical compliance limit.
 * **Exact 1:1 Current Match (`V2 ≈ 0.81 V`):** At `V2 ≈ 0.81 V`, `Vds2 = Vds1`, and `Id(M2)` equals `100 µA` (`1:1` mirror ratio).
