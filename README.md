@@ -52,22 +52,7 @@ This project builds upon my academic exposure to Cadence Virtuoso through CMOS V
 
 ## Future Work
 
-### Project 2: CMOS Differential Amplifier
-
-- Differential pair design
-- Current-mirror active load
-- Biasing and operating-point analysis
-- AC and transient simulations
-- Symmetric physical layout
-
-### Project 3: Two-Stage CMOS Operational Amplifier
-
-- Gain-stage implementation
-- Frequency response analysis
-- Stability and phase-margin evaluation
-- Power and transient analysis
-
-### Project 4: CMOS Standard Cell Layout
+### Project 2: CMOS Standard Cell Layout
 
 - CMOS inverter
 - NAND and NOR gates
