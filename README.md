@@ -1,72 +1,61 @@
 
-# CMOS Analog Circuit Design and Simulation Projects
+# CMOS Current Mirror Circuit Design and Simulation
 
-**Focus:** Analog IC Design | CMOS VLSI | Circuit Simulation  
-**Tools:** LTspice (Active) | Open-Source Layout Tools — Electric VLSI / Magic (Planned)  
-**Status:** In Progress
+**Domain:** Analog IC Design | CMOS VLSI  
+**EDA Tool:** LTspice  
+**Status:** Completed (Schematic & DC Sweep Verification)
 
 ## Overview
 
-This repository documents my independent learning and implementation of CMOS analog circuit design and transistor-level simulation using **LTspice**, building on my academic exposure to **Cadence Virtuoso** through 5th-semester CMOS VLSI Design coursework.
+This repository contains the transistor-level design, hand analysis, and SPICE simulation of a **1:1 NMOS current mirror** in **LTspice**. The goal is to verify MOSFET operating regions, current-mirror matching accuracy, minimum output compliance voltage ($V_{DSAT}$), and finite output resistance ($r_{out}$) due to channel-length modulation.
 
-The primary objective is to develop practical intuition for MOSFET operation, device sizing ($W/L$), biasing, current matching, and output-resistance trade-offs through SPICE simulation, with planned extensions to physical layout and DRC/LVS verification using open-source EDA flows.
+## Circuit Architecture & Device Sizing
 
-## Project 1: CMOS Current Mirror Circuit Design and Simulation
+* **Topology:** Basic 2-transistor NMOS current mirror (`M1` diode-connected reference, `M2` mirror output, both bulk terminals tied to `GND`)
+* **Supply & Reference:** `VDD = 1.8 V`, `Iref = 100 µA`
+* **Device Dimensions:** `W = 10 µm`, `L = 1 µm` (`W/L = 10`) for both `M1` and `M2`
+* **SPICE Model:** Level-1 NMOS (`VTO = 0.4 V`, `KP = 120 µA/V²`, `LAMBDA = 0.05 V⁻¹`)
 
-**Status:** In Progress  
-**EDA Tool:** LTspice
+## Hand Calculations
 
-### Objectives
+Using the square-law saturation equation $I_D = \frac{1}{2} \mu_n C_{ox} \frac{W}{L} (V_{GS} - V_{TH})^2$:
 
-* Understand MOSFET operating regions (cutoff, triode, saturation) and DC biasing.
-* Design a transistor-level CMOS current mirror in LTspice.
-* Analyze reference and output current behavior across varying load and bias conditions.
-* Investigate transistor sizing ($W/L$), channel-length modulation, and current matching accuracy.
-* Evaluate output compliance voltage and output resistance.
+* **Overdrive / Compliance Voltage ($V_{DSAT}$):**
+  $$V_{OV} = V_{DSAT} = \sqrt{\frac{2 I_{REF}}{KP \cdot (W/L)}} = \sqrt{\frac{2 \times 100\,\mu\text{A}}{120\,\mu\text{A/V}^2 \times 10}} \approx 0.408\text{ V}$$
+* **Reference Gate-Source Voltage ($V_{GS1}$):**
+  $$V_{GS1} = V_{DS1} = V_{TH} + V_{OV} \approx 0.40 + 0.408 = 0.808\text{ V}$$
+* **Small-Signal Output Resistance ($r_{out}$):**
+  $$r_{out} = \frac{1}{\lambda I_D} = \frac{1}{0.05\text{ V}^{-1} \times 100\,\mu\text{A}} = 200\text{ k}\Omega$$
 
-### Planned Implementation
+## Simulation Setup
 
-1. Review MOSFET fundamentals, saturation conditions ($V_{DS} \ge V_{GS} - V_{TH}$), and current mirror operation.
-2. Build the transistor-level CMOS current mirror schematic in LTspice (`.asc`).
-3. Perform DC operating-point (`.op`) and DC sweep (`.dc`) simulations.
-4. Analyze current-mirror ratio accuracy, output resistance, and compliance range across $W/L$ variations.
-5. Document simulation plots, sizing calculations, and design observations.
-6. *(Future Phase)* Extend the verified schematic to physical layout and DRC/LVS checks using Electric VLSI or Magic (SKY130).
+A DC sweep is applied to the output voltage source `V2` (connected to `M2` drain) from `0 V` to `1.8 V` in `10 mV` steps:
 
-### Expected Deliverables
+    .model NMOS_MOD NMOS (LEVEL=1 VTO=0.4 KP=120u LAMBDA=0.05)
+    .dc V2 0 1.8 0.01
 
-* LTspice circuit schematic (`.asc`)
-* Device sizing and hand calculations
-* Operating-point and DC sweep simulation plots
-* Design observations and conclusions
+### Schematic
 
-## Future Work
+[images/schematic.png]
 
-### Project 2: CMOS Differential Pair & Current-Mirror Load (LTspice)
+## Simulation Results & Observations
 
-* Differential gain, common-mode rejection, and tail-current biasing analysis
+[images/dc_sweep_id_m2.png]
 
-### Project 3: Physical Layout & Verification (Electric VLSI / Magic + SKY130)
+* **Triode Region (`0 V` to `~0.41 V`):** `Id(M2)` rises steeply with `V2` until `Vds2` exceeds $V_{DSAT} \approx 0.41\text{ V}$, matching the theoretical compliance limit.
+* **Exact 1:1 Current Match (`V2 ≈ 0.81 V`):** At `V2 ≈ 0.81 V`, `Vds2 = Vds1`, and `Id(M2)` equals `100 µA` (`1:1` mirror ratio).
+* **Channel-Length Modulation (`0.41 V` to `1.8 V`):** Across the saturation region, `Id(M2)` increases slightly from `~97 µA` to `~105 µA` due to `LAMBDA = 0.05`, confirming a finite output resistance of $r_{out} \approx 200\text{ k}\Omega$.
 
-* CMOS inverter and current mirror physical layout
-* Matching/symmetry techniques (interdigitation, common-centroid, guard rings)
-* Design Rule Check (DRC) and Layout Versus Schematic (LVS) verification
+## Repository Structure
 
-## Technical Areas
+    ├── README.md
+    ├── cmos_current_mirror.asc
+    └── images/
+        ├── schematic.png
+        └── dc_sweep_id_m2.png
 
-* CMOS transistor fundamentals
-* Analog circuit design and SPICE simulation (LTspice)
-* MOSFET biasing and $W/L$ sizing
-* Current mirrors and differential amplifiers
-* Physical layout, device matching, DRC, and LVS (planned)
+## Planned Extensions
 
-## Learning Approach
-
-Each completed design will be documented with:
-
-* Circuit theory and hand calculations
-* Transistor-level schematic (`.asc`)
-* Simulation methodology, waveforms, and results
-* Design challenges and observations
-
-**Note:** This repository is an ongoing learning project. Planned activities and expected results are not represented as completed work, and verification or layout status will be updated only after the corresponding checks have been performed.
+* Evaluate `1:2` and `1:4` current scaling by adjusting `M2` width (`W = 20 µm`, `40 µm`)
+* Implement a cascode current mirror to increase $r_{out}$ and reduce channel-length modulation error
+* Translate the verified schematic to physical layout with matching/symmetry (interdigitation, guard rings) and DRC/LVS verification using open-source EDA tools (Electric VLSI / Magic + SKY130)
