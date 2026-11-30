@@ -50,19 +50,17 @@ A DC sweep is applied to `V2` (output drain bias) from `0 V` to `1.8 V` in `10 m
 
 ### 1. Basic Mirror (`1:1` and `1:2`)
 
-[images/schematic.png]
-[images/dc_sweep_id_m2.png]
-[images/dc_sweep_1to2.png]
+[images/schematic.png](images/schematic.png)
+[images/dc_sweep_id_m2.png](images/dc_sweep_id_m2.png)
+[images/dc_sweep_1to2.png](images/dc_sweep_1to2.png)
 
 ### 2. Standard Cascode Mirror (`1:1`)
 
-[images/cascode_schematic.png]
-[images/dc_sweep_cascode.png]
+[images/cascode_schematic.png](images/dc_sweep_cascode.png)
 
 ### 3. Wide-Swing Cascode Mirror (`1:1`)
 
-[images/wide_swing_schematic.png]
-(images/dc_sweep_wide_swing.png)
+[images/wide_swing_schematic.png](images/dc_sweep_wide_swing.png)
 
 ### Key Engineering Takeaways
 
