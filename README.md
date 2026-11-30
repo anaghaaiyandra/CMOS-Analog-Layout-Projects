@@ -74,30 +74,6 @@ This project builds upon my academic exposure to Cadence Virtuoso through CMOS V
 
 ---
 
-## Repository Structure
-
-```text
-CMOS-Analog-Layout-Projects/
-│
-├── README.md
-│
-├── Project-1-Current-Mirror/
-│   ├── README.md
-│   ├── schematics/
-│   ├── simulations/
-│   ├── layouts/
-│   └── verification/
-│
-├── Project-2-Differential-Amplifier/
-│   └── README.md
-│
-├── Project-3-Two-Stage-CMOS-OpAmp/
-│   └── README.md
-│
-└── Project-4-CMOS-Standard-Cells/
-    └── README.md
-```
-
 ---
 
 ## Learning Approach
