@@ -62,7 +62,7 @@ A DC sweep is applied to `V2` (output drain bias) from `0 V` to `1.8 V` in `10 m
 ### 3. Wide-Swing Cascode Mirror (`1:1`)
 
 [images/wide_swing_schematic.png]
-[images/dc_sweep_wide_swing.png]
+(images/dc_sweep_wide_swing.png)
 
 ### Key Engineering Takeaways
 
@@ -88,3 +88,7 @@ A DC sweep is applied to `V2` (output drain bias) from `0 V` to `1.8 V` in `10 m
 ## Planned Extension
 
 * Translate the verified 1:1 current mirror schematic to physical layout with matching/symmetry (common-centroid `ABBA`, dummy fingers, guard rings) and DRC/LVS verification using open-source EDA tools (Electric VLSI / Magic + SKY130)
+
+## References
+
+For textbooks, IEEE papers, and lecture notes used in the circuit derivations and planned layout methodology, see [docs/references.md](docs/references.md).
