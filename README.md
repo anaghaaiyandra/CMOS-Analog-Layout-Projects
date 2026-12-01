@@ -1,14 +1,14 @@
-# CMOS Current Mirror Circuit Design and Simulation
+# CMOS Current Mirror Circuit Design, Simulation & Physical Layout
 
-**Domain:** Analog IC Design | CMOS VLSI  
-**EDA Tool:** LTspice  
-**Status:** Completed (Basic 1:1, Scaled 1:2, Standard Cascode & Wide-Swing Cascode Verified)
+**Domain:** Analog IC Design | CMOS VLSI | Physical Layout  
+**EDA Tools:** LTspice | Electric VLSI (`mocmos`, MOSIS SUBM)  
+**Status:** Completed (Schematic, DC Sweep Verification, Physical Layout, DRC & LVS Passed)
 
 ## Overview
 
-This repository contains the transistor-level design, hand analysis, and SPICE verification of **CMOS NMOS current mirrors** in **LTspice**. It progresses through four topologies—**1:1 basic**, **1:2 scaled**, **standard cascode**, and **wide-swing (low-voltage) cascode**—to evaluate MOSFET operating regions, ratioed current scaling, minimum output compliance voltage ($V_{OUT,\min}$), and output-resistance ($r_{out}$) vs. voltage-headroom trade-offs.
+This repository documents the end-to-end transistor-level design, hand analysis, SPICE simulation, and physical layout verification of **CMOS NMOS current mirrors**. It progresses through four simulated topologies in **LTspice** (**1:1 basic**, **1:2 scaled**, **standard cascode**, and **wide-swing cascode**) and culminates in a **DRC- and LVS-clean physical layout** of the 1:1 NMOS current mirror in **Electric VLSI**.
 
-## Circuit Architectures & Device Sizing
+## 1. Circuit Architectures & Device Sizing (LTspice)
 
 * **Supply & Reference:** `VDD = 1.8 V`, `Iref = 100 µA`, all bulk terminals tied to `GND`
 * **SPICE Model:** Level-1 NMOS (`VTO = 0.4 V`, `KP = 120 µA/V²`, `LAMBDA = 0.05 V⁻¹`)
@@ -18,7 +18,7 @@ This repository contains the transistor-level design, hand analysis, and SPICE v
   3. **Standard Cascode 1:1 Mirror:** `M1`–`M4` (`M3` stacked on `M1`, `M4` stacked on `M2`), all `W = 10 µm`, `L = 1 µm`
   4. **Wide-Swing Cascode 1:1 Mirror:** `M1`–`M4` (`W = 10 µm`, `L = 1 µm`), `M1`/`M2` gates tied to `M3` drain, `M3`/`M4` gates biased at `Vb = 1.22 V`
 
-## Hand Calculations
+## 2. Hand Calculations
 
 Using $I_D = \frac{1}{2} \mu_n C_{ox} \frac{W}{L} (V_{GS} - V_{TH})^2$ in saturation:
 
@@ -32,14 +32,12 @@ Using $I_D = \frac{1}{2} \mu_n C_{ox} \frac{W}{L} (V_{GS} - V_{TH})^2$ in satura
   * **Standard Cascode:** $V_{OUT,\min} = V_{TH} + 2V_{OV} \approx 1.22\text{ V}$; $r_{out} \approx g_m r_o^2$ ($\text{M}\Omega$ range)
   * **Wide-Swing Cascode:** $V_{OUT,\min} = 2V_{DSAT} \approx 0.82\text{ V}$ (with $V_b = V_{TH} + 2V_{OV} \approx 1.22\text{ V}$); $r_{out} \approx g_m r_o^2$ ($\text{M}\Omega$ range)
 
-## Simulation Setup
+## 3. LTspice Simulation Results & Comparison
 
 A DC sweep is applied to `V2` (output drain bias) from `0 V` to `1.8 V` in `10 mV` steps:
 
     .model NMOS_MOD NMOS (LEVEL=1 VTO=0.4 KP=120u LAMBDA=0.05)
     .dc V2 0 1.8 0.01
-
-## Simulation Results & Comparison
 
 | Topology | `W2` | Target `Iout` | Min. Compliance ($V_{OUT,\min}$) | Saturation Behavior | Output Resistance ($r_{out}$) |
 | :--- | :---: | :---: | :---: | :--- | :---: |
@@ -48,25 +46,29 @@ A DC sweep is applied to `V2` (output drain bias) from `0 V` to `1.8 V` in `10 m
 | **Standard Cascode 1:1** | `10 µm` | `100 µA` | `~1.22 V` | Flat at `100 µA` above `~1.22 V` | $\approx g_m r_o^2$ ($\text{M}\Omega$ range) |
 | **Wide-Swing Cascode 1:1** | `10 µm` | `100 µA` | `~0.80 V` | Flat at `100 µA` starting at `~0.80 V` | $\approx g_m r_o^2$ ($\text{M}\Omega$ range) |
 
-### 1. Basic Mirror (`1:1` and `1:2`)
+[images/schematic.png]
+[images/dc_sweep_id_m2.png]
+[images/dc_sweep_1to2.png]
+[images/cascode_schematic.png]
+[images/dc_sweep_cascode.png]
+[images/wide_swing_schematic.png]
+[images/dc_sweep_wide_swing.png]
 
-[images/schematic.png](images/schematic.png)
-[images/dc_sweep_id_m2.png](images/dc_sweep_id_m2.png)
-[images/dc_sweep_1to2.png](images/dc_sweep_1to2.png)
+## 4. Physical Layout & Verification (Electric VLSI)
 
-### 2. Standard Cascode Mirror (`1:1`)
+The **1:1 NMOS current mirror** was implemented and verified in **Electric VLSI** using the `mocmos` technology (`scale = 200.0 nm`, MOSIS SUBM design rules):
 
-[images/cascode_schematic.png](images/dc_sweep_cascode.png)
+* **Schematic (`current_mirror{sch}`):** Matched `nMos` pair (`W = 20`, `L = 2`, $W/L = 10$) with `IREF`, `IOUT`, and `gnd` exports (`Ground` characteristic).
+* **Physical Layout (`current_mirror{lay}`):**
+  * Matched `M1` and `M2` `nMos` transistors aligned horizontally with identical orientation.
+  * Shared `gnd` substrate tap (`pAct`) wired in **Metal-1** to both `M1` and `M2` source `nAct` contacts.
+  * **Polysilicon-1** gate-to-gate bus with a **Metal-1-to-Polysilicon-1 (`m1p`)** contact tying `M1` gate to `M1` drain (`IREF`).
+* **Design Rule Check (DRC):** Passed full hierarchical DRC (`0 errors, 0 warnings`).
+* **Layout Versus Schematic (NCC / LVS):** Passed hierarchical NCC (`exports match, topologies match` across `current_mirror{sch}` and `current_mirror{lay}`).
 
-### 3. Wide-Swing Cascode Mirror (`1:1`)
-
-[images/wide_swing_schematic.png](images/dc_sweep_wide_swing.png)
-
-### Key Engineering Takeaways
-
-* **Ratio Scaling:** Doubling `W2` (`10 µm` → `20 µm`) doubles `Iout` (`100 µA` → `200 µA`) while keeping `VDSAT` constant (`~0.41 V`), at the cost of halving $r_{out}$ (`200 kΩ` → `100 kΩ`).
-* **Cascode Shielding vs. Headroom:** Stacking `M3` and `M4` shields `M2`'s drain from `Vout` swings, eliminating nearly all current drift, at the cost of raising $V_{OUT,\min}$ from `~0.41 V` to `~1.22 V`.
-* **Wide-Swing Cascode Improvement:** Decoupling `M3`/`M4` gates to `Vb = 1.22 V` and driving `M1`/`M2` gates from `M3` drain recovers **~0.4 V** of output swing ($V_{OUT,\min}$ drops from `~1.22 V` to **`~0.80 V`**) while preserving the flat $g_m r_o^2$ saturation curve.
+[images/electric_schematic.png]
+[images/electric_layout.png]
+[images/electric_lvs_pass.png]
 
 ## Repository Structure
 
@@ -74,6 +76,11 @@ A DC sweep is applied to `V2` (output drain bias) from `0 V` to `1.8 V` in `10 m
     ├── cmos_current_mirror.asc
     ├── cascode_current_mirror.asc
     ├── wide_swing_cascode.asc
+    ├── cmos_current_mirror.jelib
+    ├── docs/
+    │   ├── references.md
+    │   ├── current_mirrors_notes.pdf
+    │   └── cascode_current_mirror_notes.pdf
     └── images/
         ├── schematic.png
         ├── dc_sweep_id_m2.png
@@ -81,12 +88,11 @@ A DC sweep is applied to `V2` (output drain bias) from `0 V` to `1.8 V` in `10 m
         ├── cascode_schematic.png
         ├── dc_sweep_cascode.png
         ├── wide_swing_schematic.png
-        └── dc_sweep_wide_swing.png
-
-## Planned Extension
-
-* Translate the verified 1:1 current mirror schematic to physical layout with matching/symmetry (common-centroid `ABBA`, dummy fingers, guard rings) and DRC/LVS verification using open-source EDA tools (Electric VLSI / Magic + SKY130)
+        ├── dc_sweep_wide_swing.png
+        ├── electric_schematic.png
+        ├── electric_layout.png
+        └── electric_lvs_pass.png
 
 ## References
 
-For textbooks, IEEE papers, and lecture notes used in the circuit derivations and planned layout methodology, see [docs/references.md](docs/references.md).
+For textbooks, IEEE papers, and lecture notes used in the circuit derivations and layout methodology, see [docs/references.md](docs/references.md).
