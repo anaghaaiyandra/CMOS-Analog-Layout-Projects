@@ -46,13 +46,13 @@ A DC sweep is applied to `V2` (output drain bias) from `0 V` to `1.8 V` in `10 m
 | **Standard Cascode 1:1** | `10 µm` | `100 µA` | `~1.22 V` | Flat at `100 µA` above `~1.22 V` | $\approx g_m r_o^2$ ($\text{M}\Omega$ range) |
 | **Wide-Swing Cascode 1:1** | `10 µm` | `100 µA` | `~0.80 V` | Flat at `100 µA` starting at `~0.80 V` | $\approx g_m r_o^2$ ($\text{M}\Omega$ range) |
 
-[images/schematic.png]
-[images/dc_sweep_id_m2.png]
-[images/dc_sweep_1to2.png]
-[images/cascode_schematic.png]
-[images/dc_sweep_cascode.png]
-[images/wide_swing_schematic.png]
-[images/dc_sweep_wide_swing.png]
+[images/schematic.png](images/schematic.png)
+[images/dc_sweep_id_m2.png](images/dc_sweep_id_m2.png)
+[images/dc_sweep_1to2.png](images/dc_sweep_1to2.png)
+[images/cascode_schematic.png](images/cascode_schematic.png)
+[images/dc_sweep_cascode.png](images/dc_sweep_cascode.png)
+[images/wide_swing_schematic.png](images/wide_swing_schematic.png)
+[images/dc_sweep_wide_swing.png](images/dc_sweep_wide_swing.png)
 
 ## 4. Physical Layout & Verification (Electric VLSI)
 
@@ -66,9 +66,9 @@ The **1:1 NMOS current mirror** was implemented and verified in **Electric VLSI*
 * **Design Rule Check (DRC):** Passed full hierarchical DRC (`0 errors, 0 warnings`).
 * **Layout Versus Schematic (NCC / LVS):** Passed hierarchical NCC (`exports match, topologies match` across `current_mirror{sch}` and `current_mirror{lay}`).
 
-[images/electric_schematic.png]
-[images/electric_layout.png]
-[images/electric_lvs_pass.png]
+[images/electric_schematic.png](images/electric_schematic.png)
+[images/electric_layout.png](images/electric_layout.png)
+[images/electric_lvs_pass.png](images/electric_lvs_pass.png)
 
 ## Repository Structure
 
